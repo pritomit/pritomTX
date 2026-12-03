@@ -1,0 +1,30 @@
+#!/data/user/0/com.agy/files/usr/bin/bash
+set -e
+
+BACKUP_DIR="/storage/emulated/0/Antigravity_Backup"
+mkdir -p "$BACKUP_DIR"
+
+DATE=$(date +"%Y%m%d_%H%M%S")
+TARGET_FILE="$BACKUP_DIR/antigravity_backup_${DATE}.tar.gz"
+LATEST_FILE="$BACKUP_DIR/antigravity_backup_latest.tar.gz"
+
+echo "=========================================="
+echo "📦 Antigravity Full Backup Starting..."
+echo "=========================================="
+
+cd /data/user/0/com.agy/files
+
+# পাইপ ব্যবহার করে কম্প্রেস করা হচ্ছে
+tar --exclude='.gemini/antigravity-app/scratch' \
+    --exclude='.cache' \
+    --exclude='.npm' \
+    --exclude='logs' \
+    -cf - .gemini .config etc .gitconfig | gzip > "$TARGET_FILE"
+
+cp -f "$TARGET_FILE" "$LATEST_FILE"
+
+echo "✅ Backup Completed Successfully!"
+echo "📁 Location: $TARGET_FILE"
+echo "📌 Latest: $LATEST_FILE"
+echo "📊 Size: $(du -h "$TARGET_FILE" | cut -f1)"
+echo "=========================================="

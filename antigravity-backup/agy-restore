@@ -1,0 +1,25 @@
+#!/data/user/0/com.agy/files/usr/bin/bash
+set -e
+
+BACKUP_FILE="${1:-/storage/emulated/0/Antigravity_Backup/antigravity_backup_latest.tar.gz}"
+
+if [ ! -f "$BACKUP_FILE" ]; then
+    echo "❌ Backup file not found: $BACKUP_FILE"
+    exit 1
+fi
+
+echo "=========================================="
+echo "♻️ Antigravity Restore Starting..."
+echo "📂 Using: $BACKUP_FILE"
+echo "=========================================="
+
+cd /data/user/0/com.agy/files
+gzip -dc "$BACKUP_FILE" | tar -xf - -C /data/user/0/com.agy/files
+
+if command -v agy-fix-paths >/dev/null 2>&1; then
+    agy-fix-paths
+fi
+
+echo "✅ Restore Completed Successfully!"
+echo "🔄 সব ডেটা, কনফিগারেশন, ব্রেন এবং কনভারসেশন সফলভাবে রিস্টোর হয়েছে।"
+echo "=========================================="
