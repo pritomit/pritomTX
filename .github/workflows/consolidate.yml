@@ -1,0 +1,83 @@
+name: Consolidate All Repositories into pritomTX
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  consolidate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pritomTX
+        uses: actions/checkout@v4
+
+      - name: Configure Git
+        run: |
+          git config user.name "pritomit"
+          git config user.email "pritomit@users.noreply.github.com"
+
+      - name: Clone all Public and Private repositories into folders
+        env:
+          PAT: ${{ secrets.REPO_ACCESS_TOKEN }}
+        run: |
+          repos=(
+            "pritomit/my-project"
+            "pritomit/AI-Prompt-HuB"
+            "pritomit/react"
+            "pritomit/antigravity-backup"
+            "pritomit/AI-Prompt"
+            "pritomit/pritomit"
+            "pritomit/prompts.chat"
+            "pritomit/antigravity"
+            "pritomit/CODE-"
+            "pritomit/Readme2.md"
+            "pritomit/README.md"
+            "pritomit/Cybersecurity-pdf"
+            "pritomit/wormxgpt"
+            "Pritom-CodeX-Hub/demo-repository"
+            "pritomit/AI-Prompt-"
+            "pritomit/AI"
+            "pritomit/ghost-track"
+            "pritomit/PritomX-AI-HUB"
+            "pritomit/Pritom"
+            "pritomit/space-portfolio"
+            "pritomit/E-Comarce"
+            "pritomit/App-"
+            "pritomit/Projact"
+            "pritomit/AI-Web-Chat"
+            "pritomit/portfolio-website"
+            "pritomit/Free-Chat"
+            "pritomit/pritomx-lab"
+            "pritomit/Live-Veo3-App"
+            "pritomit/Chat"
+            "pritomit/Artificial-Intelligence-"
+            "pritomit/copilot-cli-for-beginners"
+            "pritomit/codex-termux-pocket"
+            "pritomit/no-cost-ai"
+            "pritomit/pritomxtube"
+            "pritomit/termux-tools"
+            "pritomit/RDPWindows"
+            "pritomit/sendbird-uikit-android"
+            "pritomit/quickstart-calls-directcall-android"
+            "pritomit/chat-app"
+          )
+
+          for full_repo in "${repos[@]}"; do
+            folder="${full_repo#*/}"
+            echo "Copying $full_repo into $folder/..."
+            rm -rf "$folder"
+            if [ -n "$PAT" ]; then
+              git clone --depth=1 "https://x-access-token:${PAT}@github.com/${full_repo}.git" "$folder" || echo "Failed: $full_repo"
+            else
+              git clone --depth=1 "https://github.com/${full_repo}.git" "$folder" || echo "Failed: $full_repo"
+            fi
+            rm -rf "$folder/.git"
+          done
+
+      - name: Commit and Push to pritomTX
+        run: |
+          git add .
+          git commit -m "feat: copy all public and private repositories into folders" || echo "No changes"
+          git push origin main
