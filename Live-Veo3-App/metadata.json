@@ -1,0 +1,6 @@
+{
+  "name": "Veo AI Studio: Video & Live Remix",
+  "description": "Generate stunning Veo AI videos, remix gallery prompts, and stream live multimodal voice, screenshare & coding with Gemini.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
