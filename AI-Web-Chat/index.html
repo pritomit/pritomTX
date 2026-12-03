@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Web Chat</title>
+    <meta
+      name="description"
+      content="A clean AI-inspired web chat interface built as a static HTML, CSS, and JavaScript app."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">AI</div>
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <h1>Web Chat</h1>
+          </div>
+        </div>
+
+        <nav class="nav-menu" aria-label="Sidebar navigation">
+          <button class="nav-item active" type="button">Chat</button>
+          <button class="nav-item" type="button">Assistant</button>
+          <button class="nav-item" type="button">History</button>
+          <button class="nav-item" type="button">Settings</button>
+        </nav>
+
+        <div class="sidebar-card">
+          <p class="eyebrow">Status</p>
+          <h2>Ready</h2>
+          <p>Model connected and listening for prompts.</p>
+        </div>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">AI assistant</p>
+            <h2>AI Web Chat</h2>
+          </div>
+          <button class="icon-btn" type="button" aria-label="More options">⋯</button>
+        </header>
+
+        <section class="message-area" id="chat-messages" aria-live="polite">
+          <div class="message assistant">
+            <div class="avatar">AI</div>
+            <div class="bubble">
+              Hello! I’m your AI chat assistant. Ask me about ideas, planning, code,
+              or anything else.
+            </div>
+          </div>
+        </section>
+
+        <div class="quick-actions" aria-label="Suggested prompts">
+          <button class="suggestion" type="button">Summarize a project</button>
+          <button class="suggestion" type="button">Plan a launch</button>
+          <button class="suggestion" type="button">Write better prompts</button>
+        </div>
+
+        <form class="composer" id="chat-form">
+          <label class="sr-only" for="user-input">Your message</label>
+          <textarea
+            id="user-input"
+            rows="1"
+            placeholder="Ask anything..."
+            aria-label="Ask anything"
+          ></textarea>
+          <button type="submit" class="send-btn">Send</button>
+        </form>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
