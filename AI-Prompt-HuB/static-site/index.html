@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PritomX HuB — AI Prompt Community</title>
+  <link rel="icon" href="https://i.postimg.cc/Vk1HSyz9/IMG-20260919-132649.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            emerald: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    .cursor { animation: blink 1s infinite; }
+    .glass { background: rgba(17, 24, 39, 0.75); backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-gray-800/80 glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center font-bold text-gray-950 shadow-lg shadow-emerald-500/20">
+          PX
+        </div>
+        <span class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+          PritomX HuB
+        </span>
+      </a>
+      <nav class="flex items-center gap-4 text-sm">
+        <a href="#discover" class="text-gray-300 hover:text-emerald-400 transition">Discover</a>
+        <a href="#bots" class="text-gray-300 hover:text-emerald-400 transition">Bots</a>
+        <a href="#prompts" class="text-gray-300 hover:text-emerald-400 transition">প্রম্পটসমূহ</a>
+        <a href="#about" class="text-gray-300 hover:text-emerald-400 transition">About</a>
+        <a href="https://github.com/pritomit/AI-Prompt-HuB" target="_blank" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 transition">
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-gray-800/60 py-14 px-4">
+    <div class="max-w-5xl mx-auto text-center space-y-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
+        <span>✨ ৮৭০+ কমিউনিটি AI প্রম্পট</span>
+        <span>•</span>
+        <span>বাংলা ও ইংরেজি</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+        <span id="typewriter" class="bg-gradient-to-r from-emerald-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent"></span>
+        <span class="cursor text-emerald-400">|</span>
+      </h1>
+      <p class="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base">
+        ChatGPT, Claude, Gemini এবং অন্যান্য AI মডেলের জন্য সেরা প্রম্পট খুঁজুন, কপি করুন এবং ব্যবহার করুন।
+      </p>
+
+      <!-- Search & Filter -->
+      <div class="max-w-3xl mx-auto pt-4 flex flex-col sm:flex-row gap-3">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="প্রম্পট খুঁজুন (যেমন: coding, marketing, seo, translator)..."
+          class="flex-1 px-4 py-3 rounded-xl bg-gray-900 border border-gray-800 focus:border-emerald-500 focus:outline-none text-sm text-gray-100 placeholder-gray-500"
+        />
+        <select
+          id="categorySelect"
+          class="px-4 py-3 rounded-xl bg-gray-900 border border-gray-800 focus:border-emerald-500 focus:outline-none text-sm text-gray-200"
+        >
+          <option value="all">সব ক্যাটাগরি</option>
+        </select>
+      </div>
+      <div id="stats" class="text-xs text-gray-500 pt-1">লোড হচ্ছে...</div>
+    </div>
+  </section>
+
+  <!-- Discover Section -->
+  <section id="discover" class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-8">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg font-bold text-white">🔥 Discover (জনপ্রিয় ক্যাটাগরি)</h2>
+    </div>
+    <div id="discoverPills" class="flex flex-wrap gap-2"></div>
+  </section>
+
+  <!-- Bots Section -->
+  <section id="bots" class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-10">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h2 class="text-xl font-bold text-white">🤖 AI Bots &amp; Assistants</h2>
+        <p class="text-xs text-gray-400">যেকোনো বট-এর সিস্টেম প্রম্পট কপি করুন অথবা সরাসরি ChatGPT / Gemini-তে চালু করুন</p>
+      </div>
+    </div>
+    <div id="botsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </section>
+
+  <!-- Prompts Grid -->
+  <main id="prompts" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10">
+    <div id="promptsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <div id="loadMoreWrap" class="text-center mt-10 hidden">
+      <button id="loadMoreBtn" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm transition">
+        আরও প্রম্পট দেখুন
+      </button>
+    </div>
+  </main>
+
+  <!-- About Section -->
+  <section id="about" class="border-t border-gray-800/80 bg-gray-900/40 py-14 px-4">
+    <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8">
+      <img
+        src="https://i.postimg.cc/Vk1HSyz9/IMG-20260919-132649.png"
+        alt="PritomX"
+        class="w-32 h-32 rounded-2xl object-cover border-2 border-emerald-500/50 shadow-xl"
+      />
+      <div class="space-y-3 text-center md:text-left">
+        <h2 class="text-2xl font-bold text-white">Pritom Siddique (PritomX)</h2>
+        <p class="text-gray-400 text-sm">
+          AI Enthusiast, Developer &amp; Security Researcher. এই প্ল্যাটফর্মে বাংলা নির্দেশনা ও ইংরেজি প্রম্পট বডি সহ কমিউনিটি প্রম্পট শেয়ার করা হয়।
+        </p>
+        <div class="flex flex-wrap justify-center md:justify-start gap-2 pt-2 text-xs">
+          <a href="https://github.com/pritomit" target="_blank" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-emerald-600 transition">GitHub</a>
+          <a href="https://i.postimg.cc/52JpZFMw/Start-Full.gif" target="_blank" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-emerald-600 transition">Showcase GIF</a>
+          <a href="https://ai-prompt-hub-trhi.onrender.com" target="_blank" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-emerald-600 transition">Full App (Render)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-800/80 py-6 text-center text-xs text-gray-500">
+    © 2026 PritomX HuB • Powered by GitHub Pages
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-lg hidden">
+    ✅ প্রম্পট কপি হয়েছে!
+  </div>
+
+  <script>
+    // Typewriter
+    const phrases = [
+      "PritomX HuB — AI প্রম্পট লাইব্রেরি",
+      "সেরা সব ChatGPT ও Gemini প্রম্পট",
+      "খুঁজুন, কপি করুন এবং ব্যবহার করুন"
+    ];
+    let pIdx = 0, cIdx = 0, deleting = false;
+    const tw = document.getElementById("typewriter");
+    function typeLoop() {
+      const current = phrases[pIdx];
+      tw.textContent = current.slice(0, cIdx);
+      if (!deleting && cIdx < current.length) {
+        cIdx++;
+        setTimeout(typeLoop, 65);
+      } else if (deleting && cIdx > 0) {
+        cIdx--;
+        setTimeout(typeLoop, 35);
+      } else {
+        deleting = !deleting;
+        if (!deleting) pIdx = (pIdx + 1) % phrases.length;
+        setTimeout(typeLoop, deleting ? 1400 : 300);
+      }
+    }
+    typeLoop();
+
+    // Prompts Logic
+    let allPrompts = [];
+    let filtered = [];
+    let visibleCount = 24;
+
+    const grid = document.getElementById("promptsGrid");
+    const stats = document.getElementById("stats");
+    const searchInput = document.getElementById("searchInput");
+    const categorySelect = document.getElementById("categorySelect");
+    const loadMoreWrap = document.getElementById("loadMoreWrap");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const toast = document.getElementById("toast");
+
+    function showToast() {
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function render() {
+      const slice = filtered.slice(0, visibleCount);
+      stats.textContent = `মোট ${filtered.length}টি প্রম্পট পাওয়া গেছে`;
+      grid.innerHTML = slice.map((p, idx) => {
+        const cat = p.category?.name || "General";
+        const content = p.content || p.description || "";
+        return `
+          <div class="rounded-2xl bg-gray-900/90 border border-gray-800 hover:border-emerald-500/50 p-5 flex flex-col justify-between transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  ${escapeHtml(cat)}
+                </span>
+              </div>
+              <h3 class="font-bold text-base text-white mb-2 line-clamp-2">${escapeHtml(p.title)}</h3>
+              <p class="text-xs text-gray-400 line-clamp-4 whitespace-pre-wrap">${escapeHtml(content)}</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-gray-800/80 flex items-center justify-between">
+              <span class="text-xs text-gray-500">${escapeHtml(p.author?.username || "community")}</span>
+              <button
+                onclick="copyPrompt(${idx})"
+                class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white text-xs font-medium transition"
+              >
+                কপি করুন
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (visibleCount < filtered.length) {
+        loadMoreWrap.classList.remove("hidden");
+      } else {
+        loadMoreWrap.classList.add("hidden");
+      }
+    }
+
+    window.copyPrompt = function(idx) {
+      const p = filtered[idx];
+      const text = p.content || p.description || p.title;
+      navigator.clipboard.writeText(text).then(showToast);
+    };
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categorySelect.value;
+      filtered = allPrompts.filter(p => {
+        const matchCat = cat === "all" || (p.category?.name || "General") === cat;
+        const matchQ = !q ||
+          (p.title || "").toLowerCase().includes(q) ||
+          (p.description || "").toLowerCase().includes(q) ||
+          (p.content || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      visibleCount = 24;
+      render();
+    }
+
+    searchInput.addEventListener("input", applyFilter);
+    categorySelect.addEventListener("change", applyFilter);
+    loadMoreBtn.addEventListener("click", () => {
+      visibleCount += 24;
+      render();
+    });
+
+    fetch("./prompts.json")
+      .then(r => r.json())
+      .then(data => {
+        allPrompts = Array.isArray(data) ? data : (data.prompts || []);
+        const cats = [...new Set(allPrompts.map(p => p.category?.name || "General"))].sort();
+        const discoverPills = document.getElementById("discoverPills");
+        const botsGrid = document.getElementById("botsGrid");
+
+        cats.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = c;
+          categorySelect.appendChild(opt);
+        });
+
+        discoverPills.innerHTML = ['all', ...cats.slice(0, 14)].map(c => `
+          <button onclick="selectCategory('${escapeHtml(c)}')" class="px-3 py-1.5 rounded-full text-xs bg-gray-900 border border-gray-800 hover:border-emerald-500 text-gray-300 hover:text-emerald-400 transition">
+            ${c === 'all' ? 'সবগুলো' : escapeHtml(c)}
+          </button>
+        `).join("");
+
+        const bots = allPrompts.slice(0, 4);
+        botsGrid.innerHTML = bots.map((b, i) => `
+          <div class="rounded-2xl bg-gradient-to-br from-gray-900 to-gray-900/60 border border-emerald-500/20 p-4 flex flex-col justify-between">
+            <div>
+              <div class="text-xs text-emerald-400 font-semibold mb-1">🤖 AI Bot</div>
+              <h3 class="font-bold text-sm text-white mb-1 line-clamp-1">${escapeHtml(b.title)}</h3>
+              <p class="text-xs text-gray-400 line-clamp-2">${escapeHtml(b.description || b.content || "")}</p>
+            </div>
+            <div class="pt-3 mt-3 border-t border-gray-800/80 flex gap-2">
+              <button onclick="copyBot(${i})" class="flex-1 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white text-xs font-medium transition">
+                কপি Bot
+              </button>
+              <a href="https://chatgpt.com/?q=${encodeURIComponent(b.content || b.title)}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs transition">
+                ChatGPT ↗
+              </a>
+            </div>
+          </div>
+        `).join("");
+
+        window.selectCategory = function(c) {
+          categorySelect.value = c;
+          applyFilter();
+          document.getElementById("prompts").scrollIntoView({ behavior: "smooth" });
+        };
+        window.copyBot = function(i) {
+          const b = bots[i];
+          navigator.clipboard.writeText(b.content || b.description || b.title).then(showToast);
+        };
+
+        applyFilter();
+      })
+      .catch(() => {
+        stats.textContent = "প্রম্পট লোড করতে সমস্যা হয়েছে।";
+      });
+  </script>
+</body>
+</html>

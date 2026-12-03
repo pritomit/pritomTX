@@ -1,0 +1,103 @@
+name: Seed Database
+
+on:
+  workflow_dispatch:
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: "postgresql://ai_prompt_db_owhp_user:kl7W6MolrtbmyIn5RZ3Gtri9qRsbc8sD@dpg-dc664617lnhs73e4p080-a.singapore-postgres.render.com/ai_prompt_db_owhp"
+      DIRECT_URL: "postgresql://ai_prompt_db_owhp_user:kl7W6MolrtbmyIn5RZ3Gtri9qRsbc8sD@dpg-dc664617lnhs73e4p080-a.singapore-postgres.render.com/ai_prompt_db_owhp"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Seed base prompts
+        run: npx prisma db seed
+
+      - name: Seed 4 extra repos (Bengali + System Prompts)
+        run: |
+          curl -sL "https://raw.githubusercontent.com/rockbenben/ChatGPT-Shortcut/main/src/data/prompt_bn.json" -o /tmp/prompt_bn.json || echo "[]" > /tmp/prompt_bn.json
+          git clone --depth 1 https://github.com/mvanhorn/last30days-skill.git /tmp/last30days || true
+          git clone --depth 1 https://github.com/asgeirtj/system_prompts_leaks.git /tmp/system_prompts_leaks || true
+          git clone --depth 1 https://github.com/elder-plinius/CL4R1T4S.git /tmp/cl4r1t4s || true
+          node - << 'EOF'
+          const { PrismaClient } = require("@prisma/client");
+          const fs = require("fs");
+          const path = require("path");
+          const prisma = new PrismaClient();
+
+          async function main() {
+            const admin = await prisma.user.findFirst();
+            if (!admin) return;
+            const items = [];
+            try {
+              const bn = JSON.parse(fs.readFileSync("/tmp/prompt_bn.json", "utf8"));
+              for (const x of bn) {
+                const b = x.bn || {};
+                const title = b.title || x.title;
+                const content = b.prompt || x.prompt;
+                if (title && content) {
+                  items.push({ title, description: b.remark || "", content });
+                }
+              }
+            } catch {}
+
+            const walk = (dir, prefix, limit) => {
+              let count = 0;
+              const rec = (d) => {
+                if (count >= limit || !fs.existsSync(d)) return;
+                for (const f of fs.readdirSync(d)) {
+                  if (count >= limit) return;
+                  if (f === ".git") continue;
+                  const p = path.join(d, f);
+                  if (fs.statSync(p).isDirectory()) rec(p);
+                  else if ((f.endsWith(".md") || f.endsWith(".txt")) && !["readme.md","license.md"].includes(f.toLowerCase())) {
+                    const text = fs.readFileSync(p, "utf8").trim();
+                    if (text.length > 40) {
+                      items.push({
+                        title: `${prefix}: ${f} (বাংলা নির্দেশনা)`,
+                        description: `${prefix} থেকে সংগৃহীত`,
+                        content: text.slice(0, 8000),
+                      });
+                      count++;
+                    }
+                  }
+                }
+              };
+              rec(dir);
+            };
+            walk("/tmp/last30days", "last30days-skill", 30);
+            walk("/tmp/system_prompts_leaks", "system_prompts_leaks", 60);
+            walk("/tmp/cl4r1t4s", "CL4R1T4S", 60);
+
+            let added = 0;
+            for (const it of items) {
+              const slug = it.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) + "-" + Math.random().toString(36).slice(2, 6);
+              try {
+                await prisma.prompt.create({
+                  data: {
+                    title: it.title.slice(0, 180),
+                    slug,
+                    description: it.description.slice(0, 500),
+                    content: it.content,
+                    authorId: admin.id,
+                    type: "TEXT",
+                  },
+                });
+                added++;
+              } catch {}
+            }
+            console.log("Added extra prompts to Render DB:", added);
+          }
+          main().finally(() => prisma.$disconnect());
+          EOF

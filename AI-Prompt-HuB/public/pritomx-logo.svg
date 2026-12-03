@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 120" width="100%" height="100%">
+  <defs>
+    <!-- 3D Shadow / Bevel Filters -->
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="shadow3D" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#00FF66" flood-opacity="0.4" />
+      <feDropShadow dx="4" dy="8" stdDeviation="6" flood-color="#00E5FF" flood-opacity="0.3" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="cyberGreenCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FF66" />
+      <stop offset="50%" stop-color="#00F0FF" />
+      <stop offset="100%" stop-color="#7000FF" />
+    </linearGradient>
+
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FF88" />
+      <stop offset="100%" stop-color="#00D084" />
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0099FF" />
+      <stop offset="100%" stop-color="#0055B3" />
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8000FF" />
+      <stop offset="100%" stop-color="#4B0082" />
+    </linearGradient>
+  </defs>
+
+  <!-- 3D Isometric Isometric Cube / Core Emblem -->
+  <g transform="translate(10, 15)">
+    <!-- 3D Cube -->
+    <!-- Top Face -->
+    <polygon points="45,10 80,30 45,50 10,30" fill="url(#cubeTop)" opacity="0.95" />
+    <!-- Left Face -->
+    <polygon points="10,30 45,50 45,90 10,70" fill="url(#cubeLeft)" opacity="0.9" />
+    <!-- Right Face -->
+    <polygon points="45,50 80,30 80,70 45,90" fill="url(#cubeRight)" opacity="0.9" />
+    
+    <!-- Neon Wireframe Inner Glow -->
+    <polygon points="45,16 72,32 45,47 18,32" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6" />
+    <path d="M45,50 L45,90 M10,30 L45,50 L80,30" fill="none" stroke="#00FFFF" stroke-width="2" filter="url(#neonGlow)" />
+
+    <!-- Center Cyber Pulse Core 'X' -->
+    <text x="45" y="58" text-anchor="middle" font-family="'Courier New', monospace" font-size="28" font-weight="900" fill="#FFFFFF" filter="url(#neonGlow)">X</text>
+  </g>
+
+  <!-- 3D Typography: PRITOMX HUB -->
+  <g transform="translate(110, 20)">
+    <!-- 3D Depth Layer 3 -->
+    <text x="4" y="52" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="900" fill="#003322" letter-spacing="2">
+      PRITOMX HUB
+    </text>
+    <!-- 3D Depth Layer 2 -->
+    <text x="2" y="50" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="900" fill="#006644" letter-spacing="2">
+      PRITOMX HUB
+    </text>
+    <!-- Front Text with Gradient & Neon Glow -->
+    <text x="0" y="48" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="900" fill="url(#cyberGreenCyan)" filter="url(#shadow3D)" letter-spacing="2">
+      PRITOMX HUB
+    </text>
+
+    <!-- Subtitle / Tagline -->
+    <text x="2" y="74" font-family="'Fira Code', 'Courier New', monospace" font-size="13" font-weight="600" fill="#00FFCC" letter-spacing="3" opacity="0.95">
+      ⚡ AI PROMPT ENGINE &amp; CYBER HUB ⚡
+    </text>
+  </g>
+</svg>
